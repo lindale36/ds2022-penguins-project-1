@@ -1,76 +1,69 @@
-
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 0 1000 260">
-
-  <rect width="1000" height="260" fill="white"/>
-
-  <rect x="190" y="20" width="620" height="200"
-        rx="10" fill="#f1f5f9" stroke="#64748b"
-        stroke-width="2" stroke-dasharray="8 5"/>
-
-  <g font-family="Arial" text-anchor="middle" fill="#222">
-
-    <text x="500" y="50" font-size="20" font-weight="bold">
-      One Docker container
-    </text>
-
-    <g fill="white" stroke="#64748b">
-      <rect x="10" y="85" width="150" height="100" rx="5"/>
-      <rect x="220" y="85" width="150" height="100" rx="5"/>
-      <rect x="420" y="85" width="160" height="100" rx="5"/>
-      <rect x="630" y="85" width="150" height="100" rx="5"/>
-      <rect x="840" y="85" width="150" height="100" rx="5"/>
-    </g>
-
-    <g font-size="16" font-weight="bold">
-      <text x="85" y="110">Sample input</text>
-      <text x="295" y="110">Extract</text>
-      <text x="500" y="110">Transform</text>
-      <text x="705" y="110">Load</text>
-      <text x="915" y="110">Saved output</text>
-    </g>
-
-    <g font-size="13">
-      <text x="85" y="135">data/</text>
-      <text x="85" y="153">penguins.csv</text>
-
-      <text x="295" y="140">Read CSV</text>
-
-      <text x="500" y="130">Remove missing mass</text>
-      <text x="500" y="146">Convert g to kg</text>
-      <text x="500" y="162">Average by species</text>
-      <text x="500" y="178">and island</text>
-
-      <text x="705" y="140">Write CSV</text>
-
-      <text x="915" y="135">output/</text>
-      <text x="915" y="153">summary.csv</text>
-
-      <text x="85" y="207">Host directory</text>
-      <text x="915" y="207">Host directory</text>
-      <text x="915" y="225">Persistent output</text>
-
-      <text x="190" y="125">CSV</text>
-      <text x="395" y="125">Rows</text>
-      <text x="605" y="125">Means</text>
-      <text x="810" y="125">CSV</text>
-    </g>
-
-  </g>
-
+ <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="320" viewBox="0 0 1100 320">
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8"
-            refX="7" refY="3" orient="auto">
-      <path d="M0,0 L7,3 L0,6 Z" fill="#475569"/>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 Z" fill="#333"/>
     </marker>
   </defs>
 
-  <g stroke="#475569" stroke-width="2" marker-end="url(#arrow)">
-    <line x1="160" y1="140" x2="220" y2="140"/>
-    <line x1="370" y1="140" x2="420" y2="140"/>
-    <line x1="580" y1="140" x2="630" y2="140"/>
-    <line x1="780" y1="140" x2="840" y2="140"/>
+  <rect width="1100" height="320" fill="white"/>
+
+  <text x="550" y="30" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold">
+    Penguin Data ETL Pipeline
+  </text>
+
+  <rect x="190" y="65" width="620" height="220" rx="10" fill="#f8fafc" stroke="#555" stroke-width="2" stroke-dasharray="8,5"/>
+
+  <text x="500" y="90" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold">
+    Docker Container
+  </text>
+
+  <g font-family="Arial" text-anchor="middle">
+
+    <rect x="10" y="130" width="150" height="90" rx="8" fill="#eeeeee" stroke="#555"/>
+    <text x="85" y="155" font-weight="bold">Host Input</text>
+    <text x="85" y="180" font-size="13">data/penguins.csv</text>
+    <text x="85" y="200" font-size="12">Mounted volume</text>
+
+    <rect x="220" y="130" width="160" height="90" rx="8" fill="#dbeafe" stroke="#555"/>
+    <text x="300" y="155" font-weight="bold">Extract</text>
+    <text x="300" y="180" font-size="13">Read CSV</text>
+    <text x="300" y="200" font-size="13">pandas</text>
+
+    <rect x="420" y="115" width="170" height="120" rx="8" fill="#fef3c7" stroke="#555"/>
+    <text x="505" y="140" font-weight="bold">Transform</text>
+    <text x="505" y="165" font-size="13">Remove missing values</text>
+    <text x="505" y="185" font-size="13">Convert grams to kg</text>
+    <text x="505" y="205" font-size="13">Group and average</text>
+
+    <rect x="630" y="130" width="150" height="90" rx="8" fill="#dcfce7" stroke="#555"/>
+    <text x="705" y="155" font-weight="bold">Load</text>
+    <text x="705" y="180" font-size="13">Write CSV</text>
+    <text x="705" y="200" font-size="13">Write to MongoDB</text>
+
+    <rect x="860" y="75" width="220" height="80" rx="8" fill="#eeeeee" stroke="#555"/>
+    <text x="970" y="100" font-weight="bold">Host Output</text>
+    <text x="970" y="125" font-size="13">output/summary.csv</text>
+    <text x="970" y="143" font-size="12">Mounted volume</text>
+
+    <rect x="860" y="195" width="220" height="90" rx="8" fill="#dcfce7" stroke="#555"/>
+    <text x="970" y="220" font-weight="bold">MongoDB Atlas</text>
+    <text x="970" y="242" font-size="13">Database: penguins_etl</text>
+    <text x="970" y="262" font-size="13">Collection: summary</text>
+
+    <text x="500" y="265" font-size="13">Run metrics: read, rejected, written, elapsed time</text>
+
   </g>
 
-</svg>
+  <g stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <line x1="160" y1="175" x2="220" y2="175"/>
+    <line x1="380" y1="175" x2="420" y2="175"/>
+    <line x1="590" y1="175" x2="630" y2="175"/>
+    <path d="M780,175 H830 V115 H860"/>
+    <path d="M780,175 H830 V240 H860"/>
+  </g>
 
+  <text x="970" y="305" text-anchor="middle" font-family="Arial" font-size="12">
+    Optional connection via MONGODB_URI
+  </text>
+</svg>
 

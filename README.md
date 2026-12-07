@@ -1,105 +1,145 @@
+# Penguin Data ETL Pipeline
 
-# Palmer Penguins ETL Pipeline
+## Project Overview
 
-## Purpose
-
-This project builds a containerized ETL pipeline using the Palmer Penguins dataset. The pipeline calculates the average body mass in kilograms by penguin species and island.
+This project implements a containerized Extract, Transform, and Load (ETL) pipeline using the Palmer Penguins dataset. The pipeline cleans penguin body mass data, converts measurements from grams to kilograms, and calculates average body mass by species and island.
 
 ## Data Source
 
-The Palmer Penguins dataset contains 344 penguin records, including species, island, and body measurements.
+Palmer Penguins Dataset:
+https://allisonhorst.github.io/palmerpenguins/
 
-Dataset: https://allisonhorst.github.io/palmerpenguins/
-
-The fixed input dataset is stored in `data/penguins.csv`.
+The dataset contains 344 penguin observations.
 
 ## ETL Pipeline
 
 ### Extract
-
-Read penguin records from the input CSV file.
+- Read the penguin dataset from data/penguins.csv using pandas.
 
 ### Transform
-
 - Remove records with missing body mass measurements.
 - Convert body mass from grams to kilograms.
-- Calculate average body mass by species and island.
+- Group records by species and island.
+- Calculate average body mass for each group.
 
 ### Load
-
-Save the transformed data to `output/summary.csv`.
+- Save the transformed data to output/summary.csv.
+- Optionally save the transformed data to MongoDB Atlas.
 
 ## Architecture
 
 ![ETL Architecture](assets/architecture.svg)
 
-## Required Configuration
+## Requirements
 
-Docker must be installed and running.
+- Docker
+- MongoDB Atlas account (optional, for database loading)
 
-The application dependencies are declared in `requirements.txt` and installed inside the Docker container.
-
-No API keys or environment variables are required.
-
-Run the following commands from the project root directory.
-
-## Build
+## Build the Docker Image
 
 ```bash
 docker build -t penguins-etl .
 ```
 
-## Run
+## Run the Pipeline
 
 ```bash
-mkdir -p output
-
 docker run --rm \
   -v "$(pwd)/data:/app/data" \
   -v "$(pwd)/output:/app/output" \
   penguins-etl
 ```
 
-## Automated Tests
+The input and output directories are mounted as Docker volumes so that the data and generated output persist outside the container.
+
+## Run Automated Tests
 
 ```bash
 docker run --rm penguins-etl python -m unittest discover -s tests -v
 ```
 
-The five automated test cases verify:
+The automated tests cover extraction, transformation, missing data handling, loading, and the complete ETL pipeline.
 
-- Extraction
-- Transformation
-- Missing data
-- Loading
-- Complete pipeline
+## Output
 
-## Expected Output
-
-The transformed data is saved in `output/summary.csv`.
-
-The output contains the following columns:
+The pipeline generates output/summary.csv with the following columns:
 
 - species
 - island
 - body_mass_kg
 
-The body_mass_kg column represents the average body mass in kilograms for each species and island combination.
+Each row represents the average body mass in kilograms for a species and island combination.
 
-The output directory is mounted from the host, so the saved CSV remains available after the container exits.
+## Extra Credit Features
+
+### 1. Run Metrics
+
+The pipeline reports useful execution metrics:
+
+- Records read: 344
+- Records rejected: 2
+- Records written: 5
+- Elapsed execution time in seconds
+
+Elapsed time varies between executions.
+
+### 2. GitHub Container Registry
+
+The Docker image is publicly available through GitHub Container Registry with version tag 1.1.0.
+
+Run the published image without building it locally:
+
+```bash
+docker run --rm --pull always \
+  -v "$(pwd)/data:/app/data" \
+  -v "$(pwd)/output:/app/output" \
+  ghcr.io/lindale36/penguins-etl:1.1.0
+```
+
+### 3. MongoDB Atlas Integration
+
+The pipeline can additionally load the transformed data into MongoDB Atlas.
+
+Database: penguins_etl
+
+Collection: summary
+
+MongoDB loading uses upserts to prevent duplicate records when the pipeline is executed repeatedly.
+
+Database credentials are read from the MONGODB_URI environment variable.
+
+To configure MongoDB, copy the example environment file:
+
+```bash
+cp .env.example .env
+```
+
+Replace the placeholders in .env with your MongoDB database credentials and cluster hostname. URL-encode special characters in the password if necessary. Configure your MongoDB Atlas network access and database user permissions.
+
+Run the pipeline with MongoDB enabled:
+
+```bash
+docker run --rm \
+  --env-file .env \
+  -v "$(pwd)/data:/app/data" \
+  -v "$(pwd)/output:/app/output" \
+  ghcr.io/lindale36/penguins-etl:1.1.0
+```
+
+The pipeline saves five summarized records to MongoDB in addition to the CSV output.
+
+MongoDB loading is optional. If MONGODB_URI is not configured, the pipeline still generates the CSV output.
+
+The .env file is excluded from version control to protect database credentials.
 
 ## Credits
 
-Data: Palmer Penguins, Allison Horst, Alison Hill, and Kristen Gorman.
-
-Dataset license: CC0.
-
-Project structure and transformation approach: DS 2022 Data Project 1 assignment and worked example.
-
-Python implementation developed with assistance from ChatGPT.
+- Palmer Penguins dataset: Allison Horst, Alison Hill, and Kristen Gorman.
+- Dataset license: CC0.
+- DS2022 course materials and worked examples.
+- ChatGPT: assistance with implementation, debugging, and documentation.
 
 ## License
 
-See the LICENSE file for the project code license.
-
+This project is licensed under the MIT License. See LICENSE for details.
 
