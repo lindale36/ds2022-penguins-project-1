@@ -1,0 +1,76 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 0 1000 260">
+
+  <rect width="1000" height="260" fill="white"/>
+
+  <rect x="190" y="20" width="620" height="200"
+        rx="10" fill="#f1f5f9" stroke="#64748b"
+        stroke-width="2" stroke-dasharray="8 5"/>
+
+  <g font-family="Arial" text-anchor="middle" fill="#222">
+
+    <text x="500" y="50" font-size="20" font-weight="bold">
+      One Docker container
+    </text>
+
+    <g fill="white" stroke="#64748b">
+      <rect x="10" y="85" width="150" height="100" rx="5"/>
+      <rect x="220" y="85" width="150" height="100" rx="5"/>
+      <rect x="420" y="85" width="160" height="100" rx="5"/>
+      <rect x="630" y="85" width="150" height="100" rx="5"/>
+      <rect x="840" y="85" width="150" height="100" rx="5"/>
+    </g>
+
+    <g font-size="16" font-weight="bold">
+      <text x="85" y="110">Sample input</text>
+      <text x="295" y="110">Extract</text>
+      <text x="500" y="110">Transform</text>
+      <text x="705" y="110">Load</text>
+      <text x="915" y="110">Saved output</text>
+    </g>
+
+    <g font-size="13">
+      <text x="85" y="135">data/</text>
+      <text x="85" y="153">penguins.csv</text>
+
+      <text x="295" y="140">Read CSV</text>
+
+      <text x="500" y="130">Remove missing mass</text>
+      <text x="500" y="146">Convert g to kg</text>
+      <text x="500" y="162">Average by species</text>
+      <text x="500" y="178">and island</text>
+
+      <text x="705" y="140">Write CSV</text>
+
+      <text x="915" y="135">output/</text>
+      <text x="915" y="153">summary.csv</text>
+
+      <text x="85" y="207">Host directory</text>
+      <text x="915" y="207">Host directory</text>
+      <text x="915" y="225">Persistent output</text>
+
+      <text x="190" y="125">CSV</text>
+      <text x="395" y="125">Rows</text>
+      <text x="605" y="125">Means</text>
+      <text x="810" y="125">CSV</text>
+    </g>
+
+  </g>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+            refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <g stroke="#475569" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="160" y1="140" x2="220" y2="140"/>
+    <line x1="370" y1="140" x2="420" y2="140"/>
+    <line x1="580" y1="140" x2="630" y2="140"/>
+    <line x1="780" y1="140" x2="840" y2="140"/>
+  </g>
+
+</svg>
+
+
